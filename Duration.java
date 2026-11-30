@@ -36,17 +36,30 @@ public class Duration {
 	}
 	public void increment(int secs) {
 		seconds += secs;
+		if (seconds > 60) {
+			minutes += seconds / 60;
+			seconds = seconds % 60;
+		}
+		if (minutes > 60) {
+			hours += minutes / 60;
+			minutes = minutes % 60;
+		}
 	}
 	public boolean equals(Duration other) {
-		if (totalSeconds == other.getTotalSeconds()) {
+		if (getTotalSeconds() == other.getTotalSeconds()) {
 			return true;
 		}
 		return false;
 	}
 	public String toString() {
-		return hours + ":" + minutes +":" + seconds;
+		return hours + ":" + Duration.twoDigits(minutes) +":" + Duration.twoDigits(seconds);
 	}
-	
+	public static String twoDigits(int n) {
+		if (n >= 10) {
+			return "" + n;
+		}
+		return "0" + n;
+	}
 	
 	
 }
