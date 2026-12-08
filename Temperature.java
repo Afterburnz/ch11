@@ -6,37 +6,45 @@ public class Temperature {
 		Temp = t;
 		isCelcius = true;
 	}
-	public void fromFahrenheit(double t) {
+	public static Temperature fromFahrenheit(double t) {
 		t -= 32;
 		t *= 5.0;
 		t /= 9.0;
+		Temperature newTemperature = new Temperature(t);
+		return newTemperature;
 	}
 	public double getFahrenheit() {
 		if (isCelcius) {
-			return getCelcius() * 9.0/5.0 + 32;
+			return getCelsius() * 9.0/5.0 + 32;
 		}
 		return Temp;
 	}
-	public double getCelcius() {
+	public double getCelsius() {
 		if (isCelcius) {
 			return Temp;
 		}
 		return (getFahrenheit() - 32) * 5.0/9.0;
 	}
 	public boolean isFreezing() {
-		if (getCelcius() == 0) {
+		if (getCelsius() <= 0) {
 			return true;
 		}
 		return false;
 	}
 	public boolean warmerThan(Temperature other) {
-		if (getCelcius() > other.getCelcius()) {
+		if (getCelsius() > other.getCelsius()) {
 			return true;
 		}
 		return false;
 	}
 	public void warm (double amount) {
 		Temp += amount;
+	}
+	public boolean equals(Temperature other) {
+		return getCelsius() == other.getCelsius();
+	}
+	public String toString() {
+		return getCelsius() + " C";
 	}
 
 
