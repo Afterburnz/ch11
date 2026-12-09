@@ -11,20 +11,21 @@ public class VendingMachine {
 		cost = c;
 		credits = 0;
 	}
-	public int getTotalSold() {
+	public static int getTotalSold() {
 			return totalSold;	
 	}
 	public String toString() {
-			return item + ": " + remaining + " left @ " + cost + "c, credit 0c";
+		return item + ": " + remaining + " left @ " + cost + "c, credit " + credits + "c";
 	}
 	public int purchase() {
 		if (credits < cost || remaining == 0) {
 			return -1;
 		} else {
-			credits -= cost;
+			int change = credits - cost;
+			credits = 0;
 			remaining--;
 			totalSold++;
-			return credits;
+			return change;
 		}
 	}
 	public boolean insert(int amount) {
@@ -41,12 +42,17 @@ public class VendingMachine {
 	public int cancel() {
 	int output = credits;
 	credits = 0;
-	return credits;
+	return output;
 	}
-	
+	public boolean isSoldOut() {
+		if (remaining == 0) {
+			return true;
+		} else {
+			return false;
+		}
+	}
 }
 	
-
 
 
 
